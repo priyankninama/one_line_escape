@@ -1,32 +1,61 @@
 # One Line Escape
 
-[Play One Line Escape](https://priyankninama.github.io/one_line_escape/)
+Can you reach the orange flag without leaving a single tile behind? Draw one continuous path through 24 puzzles, from compact 5×5 grids to winding 8×8 mazes.
 
-Draw one continuous path from the green dot to the orange flag. Cover every light tile exactly once. Striped tiles are walls, and diagonal moves are off limits.
+**[Play One Line Escape](https://priyankninama.github.io/one_line_escape/)** · [Controls](#controls) · [Play offline](#play-offline)
 
-Play all 24 puzzles in order or use **Levels** to jump to any board. The grids grow from 5×5 to 8×8. Green buttons mark completed levels and yellow marks the current one.
+[![First steps, level 1. The green path covers 12 of 21 tiles, with the orange flag still waiting in the bottom right.](docs/gameplay.png)](https://priyankninama.github.io/one_line_escape/)
+
+## How to play
+
+1. Start at the **green dot**. Move up, down, left or right. Striped tiles are walls.
+2. Visit every light tile exactly once. If you get stuck, retrace your line to undo moves.
+3. Reach the **orange flag** on your last move. The tile counter includes both the start and the flag.
+
+**Try this on the board above.** The flag has only one open neighbor. Save that tile for your second-to-last move. You can use the same trick to plan backward on later levels.
 
 ## Controls
 
 | Action | Mouse or touch | Keyboard |
 | --- | --- | --- |
-| Move | Drag from the green dot or tap a neighboring tile | Arrow keys |
-| Undo | Retrace the line or select Undo | Z |
-| Start the puzzle over | Reset | R |
-| See a hint | Hint | H |
+| Extend the line | Drag from the green dot or tap an adjacent tile | Arrow keys |
+| Undo a move | Retrace the line or select **Undo** | **Z** |
+| Restart the puzzle | **Reset** | **R** |
+| Get a hint | **Hint** | **H** |
+| Toggle music | Musical note button | **M** |
 
-Hints follow one known solution. If your path diverges, the outline shows where to backtrack. Other solutions count too.
+Use the speaker button to switch sound effects on or off independently. Music starts when you interact with the board.
 
-## Run and publish
+### What does the yellow outline mean?
 
-Open `index.html` in a browser. The game runs offline without dependencies. Progress, the current route and the sound setting are stored locally when browser storage is available. Switching levels starts a fresh route on the selected board.
+If the outline marks an empty tile, move there next. If it marks a tile on your line, undo back to that tile and ask for another hint. Hints follow one known route. Any path that satisfies the rules counts.
 
-To publish on GitHub Pages, put both files at the root of a repository. In **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/ (root)**, and save.
+### Where is my progress saved?
 
-The graphics use inline SVG. The Web Audio API generates short sound effects. No external media or tracking scripts are loaded.
+Open **Levels** to jump to any puzzle. Green marks completed levels and yellow marks the current one. Switching levels clears your unfinished line.
 
-## Music
+When browser storage is available, the game saves your current line, completed levels, hint count and audio preferences on this device. Progress stays in that browser and does not sync between the hosted and offline versions.
 
-Tap the board or use an arrow key to start the music. Use the musical note button or M to toggle it independently of the speaker button for effects. Both settings are saved locally.
+## Play offline
 
-The soft keyboard loop adapts bars 1–4 of J. S. Bach’s Prelude in C major, BWV 846, alternating octaves. It uses the public-domain [Franz Kroll edition, Breitkopf & Härtel, 1866](https://imslp.org/wiki/Prelude_and_Fugue_in_C_major,_BWV_846_(Bach,_Johann_Sebastian)). Web Audio synthesizes the notes directly without samples or third-party recordings.
+Download [index.html](https://github.com/priyankninama/one_line_escape/raw/refs/heads/main/index.html) and open it in a modern browser. That single file contains all 24 puzzles, graphics and audio. No installation or internet connection is needed after download.
+
+## Development
+
+Clone the repository and open `index.html` directly, or run a local server with Python 3.
+
+```sh
+git clone https://github.com/priyankninama/one_line_escape.git
+cd one_line_escape
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Open [localhost:8000](http://localhost:8000/). There are no packages to install or build steps to run.
+
+- **Board** — Inline SVG draws the tiles, walls, exit and path. JavaScript handles pointer and keyboard input.
+- **Puzzles** — Each entry in `routes` pairs a grid width with a solution path. Tile numbers start at zero in the upper left and increase across each row. Tiles outside the path become walls.
+- **Hosting** — GitHub Pages serves the root of `main`. The image in `docs/` is only used by this README.
+
+## Music credit
+
+The keyboard loop adapts bars 1–4 of J. S. Bach’s *Prelude in C major*, BWV 846, alternating between two octaves. It uses the public-domain [1866 edition edited by Franz Kroll](https://imslp.org/wiki/Prelude_and_Fugue_in_C_major,_BWV_846_(Bach,_Johann_Sebastian)). The Web Audio API synthesizes the music and effects in the browser without recorded samples.
