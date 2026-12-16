@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Line Escape</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f6ed radial-gradient(#dadacf .9px,transparent 1px) center/19px 19px;color:#173834;font:16px system-ui,sans-serif;--ink:#173834;--green:#00896d;--paper:#fffef8}button{font:inherit;font-weight:650;color:inherit;background:var(--paper);border:1.6px solid;border-radius:13px;box-shadow:0 3px var(--ink);padding:0 16px;cursor:pointer;gap:8px;height:46px;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation}button:hover:enabled{background:#d8f7e8}button:active:enabled{transform:translateY(3px);box-shadow:none}button:disabled{cursor:default;opacity:.52}button svg{width:21px;height:21px}header,main,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}header,main,footer{width:min(1060px,90%);margin:auto}header{padding:28px 0 23px;border-bottom:2px solid}header strong{font-size:clamp(20px,2.6vw,29px);letter-spacing:-1.35px;display:flex;align-items:center;gap:12px}header strong svg{width:46px}#music,#sound{width:46px;padding:0}main{min-height:calc(100svh - 185px);padding:44px 0;gap:6%;justify-content:space-around}article{width:36%;max-width:365px}#stage{width:min(55%,64svh,560px);position:relative}#board{display:block;width:100%;border-radius:5%;box-shadow:0 7px #09221e,0 17px 25px #132f291c;touch-action:none;user-select:none;cursor:crosshair}
+.tag{display:inline-flex;align-items:center;gap:9px;font:bold 14px monospace;letter-spacing:1.3px;background:#ffdc69;border:1.6px solid;border-radius:8px;padding:7px 12px;transform:rotate(-2deg)}
+h1{font-size:clamp(38px,4.6vw,61px);line-height:1.05;letter-spacing:-.058em;margin:22px 0 17px;font-weight:850}
+p{line-height:1.6;font-size:18px;color:#455d55;margin:0}b{color:#007860}em{color:#bc481e;font-style:normal;font-weight:750}
+.meter{margin:34px 0 25px;font-weight:700;font-size:15px}.track{background:#dedfd3;border-radius:8px;margin-top:11px;overflow:hidden}#fill{height:10px;background:#099974;transition:width .15s;border-radius:8px}.tools{gap:10px}.tools button{flex:1;padding:0 6px;font-size:15px}#hint{background:#ffdf75}#hint:hover{background:#ffedaa}
+#note{min-height:44px;margin-top:20px;font-size:14px;color:#42665a;font-weight:600}footer{border-top:1px solid #aeb9ab;padding:20px 0;font-size:14px;color:#4a635b}kbd{background:var(--paper);border:1px solid #adbcb1;border-radius:5px;padding:3px 6px}
+dialog{color:inherit;width:min(420px,92vw);border:2px solid;border-radius:22px;padding:28px;background:var(--paper);box-shadow:0 6px; text-align:center}dialog::backdrop{background:#08282099;backdrop-filter:blur(4px)}h2{font-size:30px;margin:0;letter-spacing:-1px}#list{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:24px}#list button{padding:0}#list .done{background:#aff2d8}#list .current,#next{background:#ffde6b}#winner p{margin:12px 0 22px}#winner .tag{margin:10px 0 21px}#next{margin-left:10px}
+@media(max-width:850px),(max-aspect-ratio:1/1){
+header{padding:15px 0}header strong{gap:6px}header strong svg{width:33px}header button{height:36px;font-size:13px;padding:0 8px;gap:5px}#music,#sound{width:36px}header .row{gap:8px}
+main{display:grid;grid-template-columns:100%;width:min(92%,520px,64svh);gap:0;padding:22px 0 14px;min-height:0}article{display:contents}#stage{width:100%;grid-row:3;margin:16px 0 9px}#intro{display:flex;align-items:center;gap:14px}.tag{font-size:11px;padding:6px 8px}h1{font-size:30px;margin:0}p{font-size:15px;line-height:1.4;margin-top:10px}.meter{margin:16px 0;font-size:13px}.track{margin-top:6px}#fill{height:7px}#note{text-align:center;margin-top:14px;min-height:20px}footer{display:none}}
+@media(max-width:365px){header button span{display:none}h1{font-size:25px}.tools button{font-size:13px}}
+@media(max-height:550px) and (orientation:landscape){header{padding:5px 0}main{display:flex;width:94%;padding:10px 0;min-height:0}article{display:block;width:48%}#stage{width:min(44%,75svh)}h1{font-size:25px;margin:6px 0}p{font-size:13px}.meter{margin:12px 0}.tools button{font-size:12px;height:34px}footer{display:none}#note{margin:10px 0;min-height:18px}}
+@media(max-width:430px){header button span{display:none}header .row{gap:6px}header strong{font-size:18px}#levels{width:36px;padding:0}}
+@media(max-width:350px){header strong svg{display:none}}
+</style>
+<header><strong><svg viewBox="0 0 48 48"><rect width="48" height="48" fill="#173834" rx="13"/><path d="M12 34V13H35V24H23V35H36" stroke="#65edbb" stroke-width="5" fill="none" stroke-linejoin="round"/><circle cx="12" cy="34" r="5" fill="white"/><circle cx="36" cy="35" r="5" fill="#ff8450"/></svg>One Line Escape</strong><div class="row"><button id="music"></button><button id="sound"></button><button id="levels" aria-label="Levels"><span>Levels</span></button></div></header>
+<main><article>
+<div id="intro"><div class="tag" id="count"></div><h1></h1></div>
+<p>Drag from the <b>green dot</b> through every light tile exactly once. Finish at the <em>orange flag</em>.</p>
+<div class="meter"><div class="row">Tiles covered <span id="total"></span></div><div class="track"><div id="fill"></div></div></div>
+<div class="row tools"><button id="undo">Undo</button><button id="reset">Reset</button><button id="hint">Hint</button></div>
+<div id="note" role="status"></div>
+</article>
+<div id="stage"><svg id="board" viewBox="0 0 600 600" aria-label="Puzzle grid. Use arrow keys to trace your path."></svg></div></main>
+<footer><span>Drag or tap to move · Retrace your line to undo</span><span><kbd>← ↑ ↓ →</kbd> Move &nbsp; <kbd>Z</kbd> Undo &nbsp; <kbd>R</kbd> Reset</span></footer>
+<dialog id="picker"><div class="row"><h2>Choose a level</h2><button id="close" aria-label="Close">×</button></div><div id="list"></div></dialog>
+<dialog id="winner"><div class="tag" id="badge"></div><h2 id="result"></h2><p id="stats"></p><button id="again">Replay</button><button id="next">Next level →</button></dialog>
+<script>
+const routes=[[5, [0, 5, 10, 11, 6, 1, 2, 3, 4, 9, 14, 13, 18, 17, 16, 15, 20, 21, 22, 23, 24]], [5, [0, 5, 6, 1, 2, 3, 4, 9, 8, 13, 18, 19, 24, 23, 22, 21, 16, 15, 10, 11, 12]], [5, [0, 5, 10, 11, 6, 1, 2, 3, 4, 9, 14, 13, 8, 7, 12, 17, 18, 19, 24, 23, 22, 21]], [5, [4, 3, 8, 9, 14, 13, 12, 17, 16, 11, 6, 7, 2, 1, 0, 5, 10, 15, 20, 21, 22, 23]], [5, [4, 9, 14, 19, 18, 13, 12, 17, 22, 21, 20, 15, 16, 11, 10, 5, 6, 7, 8, 3, 2, 1, 0]], [5, [0, 1, 2, 3, 8, 7, 12, 13, 14, 19, 18, 17, 16, 11, 6, 5, 10, 15, 20, 21, 22, 23, 24]], [6, [30, 31, 32, 26, 25, 24, 18, 12, 6, 0, 1, 7, 13, 19, 20, 21, 22, 28, 29, 23, 17, 11, 5, 4, 3, 2, 8, 14, 15, 16]], [6, [5, 11, 10, 16, 17, 23, 22, 21, 20, 14, 13, 7, 1, 0, 6, 12, 18, 19, 25, 24, 30, 31, 32, 26, 27, 33, 34, 35, 29, 28]], [6, [1, 0, 6, 7, 8, 2, 3, 9, 10, 4, 5, 11, 17, 23, 29, 35, 34, 33, 32, 31, 30, 24, 25, 26, 20, 21, 15, 16, 22, 28, 27]], [6, [3, 4, 5, 11, 17, 16, 22, 21, 15, 9, 8, 7, 1, 0, 6, 12, 18, 19, 20, 26, 27, 28, 29, 35, 34, 33, 32, 31, 25, 24, 30]], [6, [10, 11, 5, 4, 3, 9, 15, 14, 20, 21, 22, 23, 29, 35, 34, 28, 27, 26, 25, 19, 13, 7, 8, 2, 1, 0, 6, 12, 18, 24, 30, 31]], [6, [19, 25, 26, 32, 31, 30, 24, 18, 12, 6, 0, 1, 7, 13, 14, 15, 21, 22, 28, 27, 33, 34, 35, 29, 23, 17, 16, 10, 11, 5, 4, 3]], [7, [27, 20, 13, 12, 5, 4, 3, 2, 9, 8, 15, 16, 17, 18, 25, 26, 33, 34, 41, 48, 47, 40, 39, 46, 45, 38, 31, 24, 23, 22, 29, 30, 37, 44, 43, 42, 35, 28, 21, 14, 7]], [7, [9, 8, 1, 0, 7, 14, 15, 16, 23, 22, 21, 28, 29, 36, 35, 42, 43, 44, 45, 38, 37, 30, 31, 24, 25, 18, 17, 10, 3, 4, 5, 6, 13, 12, 19, 20, 27, 26, 33, 34, 41]], [7, [3, 10, 17, 24, 31, 38, 39, 32, 25, 18, 11, 4, 5, 6, 13, 12, 19, 20, 27, 34, 33, 40, 41, 48, 47, 46, 45, 44, 43, 36, 37, 30, 29, 22, 15, 8, 7, 14, 21, 28, 35, 42]], [7, [41, 34, 33, 40, 47, 46, 45, 38, 37, 36, 43, 42, 35, 28, 29, 30, 23, 24, 31, 32, 25, 18, 19, 26, 27, 20, 13, 6, 5, 12, 11, 4, 3, 10, 9, 2, 1, 0, 7, 8, 15, 22]], [7, [10, 3, 2, 9, 8, 1, 0, 7, 14, 15, 16, 23, 22, 21, 28, 35, 36, 37, 38, 31, 32, 25, 24, 17, 18, 19, 12, 11, 4, 5, 6, 13, 20, 27, 34, 41, 40, 39, 46, 45, 44, 43, 42]], [7, [25, 24, 23, 22, 21, 28, 35, 42, 43, 44, 37, 36, 29, 30, 31, 38, 45, 46, 47, 40, 39, 32, 33, 26, 27, 20, 13, 6, 5, 4, 11, 12, 19, 18, 17, 10, 9, 16, 15, 14, 7, 8, 1]], [8, [21, 13, 5, 4, 12, 20, 19, 11, 3, 2, 1, 0, 8, 9, 10, 18, 17, 16, 24, 32, 40, 48, 49, 41, 33, 25, 26, 27, 35, 43, 44, 36, 37, 29, 30, 22, 14, 6, 7, 15, 23, 31, 39, 47, 46, 45, 53, 61, 60, 52, 51, 59, 58, 57]], [8, [39, 47, 55, 63, 62, 54, 46, 45, 44, 43, 35, 27, 26, 34, 42, 50, 51, 52, 53, 61, 60, 59, 58, 57, 49, 48, 40, 41, 33, 32, 24, 16, 17, 18, 10, 9, 8, 0, 1, 2, 3, 4, 5, 6, 7, 15, 14, 22, 30, 29, 28, 20, 12, 11]], [8, [39, 47, 55, 63, 62, 61, 60, 59, 51, 43, 44, 52, 53, 54, 46, 45, 37, 38, 30, 31, 23, 15, 14, 6, 5, 4, 12, 11, 3, 2, 1, 0, 8, 9, 10, 18, 19, 27, 26, 34, 33, 25, 17, 16, 24, 32, 40, 48, 56, 57, 58, 50, 42, 41, 49]], [8, [63, 62, 54, 55, 47, 46, 38, 39, 31, 30, 22, 23, 15, 7, 6, 5, 13, 21, 29, 37, 36, 44, 52, 60, 59, 58, 50, 51, 43, 42, 41, 49, 57, 56, 48, 40, 32, 33, 34, 35, 27, 19, 11, 12, 4, 3, 2, 1, 9, 8, 16, 17, 25, 26, 18]], [8, [23, 31, 30, 22, 14, 15, 7, 6, 5, 4, 12, 13, 21, 29, 37, 38, 46, 47, 55, 63, 62, 54, 53, 45, 44, 52, 60, 59, 58, 57, 56, 48, 40, 32, 24, 25, 26, 18, 17, 9, 1, 2, 3, 11, 19, 20, 28, 36, 35, 34, 33, 41, 49, 50, 42, 43]], [8, [54, 53, 52, 44, 36, 37, 45, 46, 38, 30, 22, 23, 31, 39, 47, 55, 63, 62, 61, 60, 59, 51, 50, 42, 41, 33, 25, 26, 18, 19, 11, 12, 20, 28, 29, 21, 13, 14, 15, 7, 6, 5, 4, 3, 2, 1, 9, 8, 16, 24, 32, 40, 48, 49, 57, 56]]]
+
+const names='First steps|Side door|The bend|Crossroads|Blind spot|Long way|Switchback|Back alley|The split|Detour|Hairpin|The loop|Spiral|Fork ahead|Tight turn|The vault|Winding up|Off track|Deep dive|The knot|Last bend|Lockdown|Cold trail|Final exit'.split('|')
+const $=s=>document.querySelector(s),board=$('#board'),picker=$('#picker'),win=$('#winner'),note=$('#note')
+const icon=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>'
+for(const [id,d] of Object.entries({levels:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',undo:'M9 4L3 10l6 6M4 10h11a6 6 0 010 12',reset:'M3 5v6h6M3 11a9 9 0 113 8',hint:'M9 18c0-4-4-4-4-9a7 7 0 1114 0c0 5-4 5-4 9zM10 22h4'}))$('#'+id).insertAdjacentHTML('afterbegin',icon(d))
+let saved={}
+try{saved=JSON.parse(localStorage.escapeOne||'{}')}catch{}
+let level=saved.level||0,done=saved.done||[],mute=!!saved.mute,n,route,path,size,drag=false,hints,mark,ctx
+function save(){try{localStorage.escapeOne=JSON.stringify({level,done,mute,path,hints,musicOff})}catch{}}
+// J.S. Bach, BWV 846, Prelude bars 1–4, Kroll edition (1866).
+// Two passes with different registers, using only the score's arpeggios.
+let musicOff=saved.musicOff??mute, musicGain, beat=0, nextTime=0
+const musicButton=$('#music')
+function musicIcon(){
+ musicButton.innerHTML=icon('M9 17V5l11-2v12M9 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0M20 15a3 3 0 1 1-6 0 3 3 0 1 1 6 0'+(musicOff?' M2 2L22 22':''))
+ musicButton.title=musicOff?'Enable music (M)':'Mute music (M)'
+ musicButton.setAttribute('aria-label',musicButton.title)
+ musicButton.setAttribute('aria-pressed',String(!musicOff))
+}
+function startMusic(){
+ if(musicOff||document.hidden)return
+ try{
+ ctx??=new AudioContext()
+ if(ctx.state!=='running')ctx.resume().catch(()=>{})
+ if(!musicGain){
+  musicGain=ctx.createGain()
+  musicGain.connect(ctx.destination)
+  musicGain.gain.value=0
+ }
+ musicGain.gain.setTargetAtTime(.65,ctx.currentTime,.04)
+ scheduleMusic()
+ }catch{}
+}
+function scheduleMusic(){
+ if(!musicGain||musicOff||document.hidden||ctx.state!=='running')return
+ const bars=[[60,64,67,72,76],[60,62,69,74,77],[59,62,67,74,77],[60,64,67,72,76]]
+ const now=ctx.currentTime
+ if(nextTime<now)nextTime=now+.02
+ while(nextTime<now+.18){
+  const index=[0,1,2,3,4,2,3,4][beat%8]
+  const key=bars[Math.floor(beat/16)%4][index]-(beat<64?12:0)
+  const hz=440*2**((key-69)/12)
+  const duration=index<2?2.3:1.25
+  for(const harmonic of [1,2,3]){
+   const osc=ctx.createOscillator(),env=ctx.createGain()
+   osc.frequency.value=hz*harmonic
+   const end=nextTime+duration/Math.sqrt(harmonic)
+   env.gain.setValueAtTime(0,nextTime)
+   env.gain.linearRampToValueAtTime((index===0?.19:.125)/harmonic**3,nextTime+.014)
+   env.gain.exponentialRampToValueAtTime(.00001,end)
+   osc.connect(env);env.connect(musicGain);osc.start(nextTime);osc.stop(end+.01)
+  }
+  nextTime+=.25
+  beat=(beat+1)%128
+ }
+}
+setInterval(scheduleMusic,65)
+function toggleMusic(){
+ musicOff=!musicOff
+ if(musicOff)musicGain?.gain.setTargetAtTime(0,ctx.currentTime,.015)
+ else startMusic()
+ musicIcon();save()
+}
+musicButton.onclick=toggleMusic
+musicIcon()
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)ctx?.suspend().catch(()=>{})
+ else if(musicGain&&!musicOff)startMusic()
+})
+
+function audioIcon(){
+ $('#sound').innerHTML=icon('M3 9h4l5-5v16l-5-5H3z '+(mute?'M16 9l6 6m0-6-6 6':'M16 8q4 4 0 8M19 5q7 7 0 14'))
+ $('#sound').title=$('#sound').ariaLabel=mute?'Enable effects':'Mute effects'
+}
+function clickSound(full=false){
+ if(mute)return
+ try{ctx??=new AudioContext();ctx.resume();let buf=ctx.createBuffer(1,ctx.sampleRate*(full?.35:.05),ctx.sampleRate),data=buf.getChannelData(0)
+ for(let i=0;i<data.length;i++)data[i]=(Math.random()-.5)*.22*Math.exp(-6*i/data.length)
+ let source=ctx.createBufferSource(),filter=ctx.createBiquadFilter();filter.frequency.value=full?3200:1800;source.buffer=buf;source.connect(filter);filter.connect(ctx.destination);source.start()}catch{}
+}
+$('#sound').onclick=()=>{mute=!mute;audioIcon();clickSound();save()}
+const pos=p=>[20+(p%n+.5)*size,20+(Math.floor(p/n)+.5)*size]
+function draw(){
+ let svg='<defs><pattern id="stripe" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 12L12 0" stroke="#43635c" stroke-width="3"/></pattern></defs><rect width="600" height="600" fill="#173834"/>'
+ for(let i=0;i<n*n;i++){
+ let [x,y]=pos(i),open=route.includes(i),goal=i===route.at(-1),used=path.includes(i)
+ svg+='<g transform="translate('+x+' '+y+') scale('+size/100+')"><rect x="-47" y="-47" width="94" height="94" rx="11" fill="'+(!open?'url(#stripe)':goal?'#ffdfbf':used?'#a9f2d9':'#fffdf4')+'"/>'
+ if(goal)svg+='<path d="M-13 20V-21h32l-8 11 8 11h-30" stroke="#e75724" stroke-width="5" stroke-linejoin="round" fill="#ff7138"/>'
+ else if(open&&!used)svg+='<circle r="4.4" fill="#cbd5ca"/>'
+ if(i===mark)svg+='<rect x="-40" y="-40" width="80" height="80" fill="none" stroke="#e9a408" stroke-width="6" rx="10" stroke-dasharray="10 6"/>'
+ svg+='</g>'
+ }
+ let start=pos(path[0]),end=pos(path.at(-1))
+ svg+='<polyline points="'+path.map(pos).join(' ')+'" fill="none" stroke="#009774" stroke-width="'+size*.18+'" stroke-linecap="round" stroke-linejoin="round"/>'
+ svg+='<circle cx="'+start[0]+'" cy="'+start[1]+'" r="'+size*.14+'" fill="#009774"/><g transform="translate('+end+') scale('+size/100+')"><circle r="31" fill="#67dbb6"/><circle r="23" fill="#008768"/><circle r="9" fill="white"/></g>'
+ board.innerHTML=svg
+ $('#total').textContent=path.length+' / '+route.length
+ $('#fill').style.width=100*path.length/route.length+'%'
+ $('#undo').disabled=$('#reset').disabled=path.length===1
+ save()
+}
+function load(i,resume=false){
+ level=i;[n,route]=routes[i];size=560/n
+ path=resume&&saved.path?.length<route.length?saved.path:[route[0]]
+ hints=resume?saved.hints||0:0;mark=-1;drag=false;note.textContent=''
+ $('#count').textContent='LEVEL '+String(i+1).padStart(2,'0')+' / 24'
+ $('h1').textContent=names[i];draw()
+}
+function rewind(k){path.length=Math.max(1,k);mark=-1;note.textContent='';draw()}
+$('#undo').onclick=()=>rewind(path.length-1)
+$('#reset').onclick=()=>rewind(1)
+$('#hint').onclick=()=>{
+ let i=path.findIndex((p,j)=>p!==route[j]);hints++
+ mark=i<0?route[path.length]:route[i-1]
+ note.textContent=i<0?'Move to the outlined tile.':'For one solution, undo back to the outlined tile.'
+ draw()
+}
+function move(p){
+ let prev=path.at(-1)
+ if(p===prev||!route.includes(p)||Math.abs(p%n-prev%n)+Math.abs(Math.floor(p/n)-Math.floor(prev/n))!==1)return
+ if(p===path.at(-2)){rewind(path.length-1);return}
+ if(path.includes(p)){note.textContent='Already covered. Retrace one tile at a time.';return}
+ if(p===route.at(-1)&&path.length!==route.length-1){note.textContent='Save the flag for last.';return}
+ mark=-1;note.textContent='';path.push(p)
+ if(path.length===route.length){
+ drag=false;if(!done.includes(level))done.push(level)
+ $('#badge').textContent='LEVEL '+(level+1)+' COMPLETE'
+ $('#result').textContent=done.length===24?'All 24 solved!':'You escaped!'
+ $('#stats').textContent=route.length+' tiles · '+hints+' hint'+(hints===1?'':'s')+' · '+done.length+'/24 solved'
+ $('#next').textContent=level===23?'All levels':'Next level →'
+ win.showModal();clickSound(true)
+ }else{
+ clickSound()
+ if(![p-1,p+1,p+n,p-n].some(q=>route.includes(q)&&!path.includes(q)&&(q!==route.at(-1)||path.length===route.length-1)&&(Math.abs(q-p)===n||Math.floor(q/n)===Math.floor(p/n))))note.textContent='Dead end. Trace back or use Undo.'
+ }
+ draw()
+}
+function cell(e){
+ let r=board.getBoundingClientRect(),x=((e.clientX-r.left)*600/r.width-20)/size,y=((e.clientY-r.top)*600/r.height-20)/size
+ if(x<0||x>=n||y<0||y>=n)return -1
+ return Math.floor(y)*n+Math.floor(x)
+}
+board.onpointerdown=e=>{if(!e.isPrimary)return;startMusic();board.setPointerCapture(e.pointerId);drag=true;move(cell(e))}
+board.onpointermove=e=>{
+ if(!drag||!e.isPrimary)return
+ let q=cell(e),p=path.at(-1)
+ if(q<0||p===q)return
+ let step=q%n===p%n?n:Math.floor(q/n)===Math.floor(p/n)?1:0
+ if(!step)return
+ step*=Math.sign(q-p)
+ for(let j=p;j!==q&&drag;j+=step){move(j+step);if(path.at(-1)!==j+step)break}
+}
+board.onlostpointercapture=()=>drag=false
+document.onkeydown=e=>{
+ if(document.querySelector('dialog[open]'))return
+ let dir={ArrowLeft:-1,ArrowRight:1,ArrowDown:n,ArrowUp:-n}[e.key]
+ if(e.key.toLowerCase()==="m"&&!e.repeat)toggleMusic()
+ if(dir){startMusic();e.preventDefault();move(path.at(-1)+dir)}
+ else if(e.key.toLowerCase()==='z')$('#undo').click()
+ else if(e.key.toLowerCase()==='r')$('#reset').click()
+ else if(e.key.toLowerCase()==='h')$('#hint').click()
+}
+$('#levels').onclick=()=>{
+ $('#list').replaceChildren()
+ routes.forEach((_,i)=>{
+ let b=document.createElement('button');b.textContent=i+1;b.className=i===level?'current':done.includes(i)?'done':''
+ b.onclick=()=>{picker.close();if(i!==level||path.length===route.length)load(i)}
+ $('#list').append(b)
+ });picker.showModal()
+}
+$('#close').onclick=()=>picker.close()
+win.oncancel=e=>{e.preventDefault();$('#again').click()}
+$('#again').onclick=()=>{win.close();load(level)}
+$('#next').onclick=()=>{win.close();if(level===23){load(level);$('#levels').click()}else load(level+1)}
+audioIcon();load(level,true)
+</script></html>
